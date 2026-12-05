@@ -2,7 +2,7 @@
 
 For a task-oriented overview of recent changes, see [Release Highlights](release-highlights.md).
 
-## 📢 IPTVBoss 3.12.30
+## 📢 IPTVBoss 3.12.32
 
 ### 🏟️ AED matching and editing
 
