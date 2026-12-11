@@ -49,6 +49,12 @@ In **Basic Info**, select ![](../assets/icons/ui/revert.svg){ .ui-icon } **Rever
 
 For a channel in a Custom Sports group with a configured presentation, **Ignore Custom Presentation** keeps that channel’s normal name and logo. The channel still participates in the group’s exclusions, AED processing, sports classification, and sorting. Select the checkbox and save the channel change; it can be applied to multiple eligible channels.
 
+### SVG logo previews
+
+In **3.12.36 and later**, desktop image previews can display SVG artwork as well as supported raster images. Select a channel with an SVG logo URL to review its artwork. SVG resources referenced from external locations are not loaded into the preview, so artwork that depends on them may be incomplete.
+
+This preview support does not convert exported logos: M3U and XC output retain the logo URL. Whether the artwork displays in a player depends on that player's SVG support.
+
 ### Set channel stream priority
 
 For live channels, **Stream Priority** appears after **Mark Stale** in **Basic Info** when enabled in application settings. Choose `0`–`9` or **Inherit**, then select **Save Channel(s)**. This also supports bulk editing. **Effective** shows the resolved value and its source for an individual channel. See [Stream Priority](stream-priority.md#set-a-channel-override) for the complete workflow.

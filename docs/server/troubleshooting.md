@@ -57,6 +57,14 @@ If the message says **Sync deferred until user changes are published**, check th
 
 Other blockers include active editing ownership, a database restore, queued administration work, or another background sync. Let that operation finish or resolve its reported recovery state before retrying. See [Before a server sync starts](console/settings.md#before-a-server-sync-starts) for the normal sequence.
 
+## Temporary programme or catalogue unavailability
+
+In **3.12.36**, XC Server prepares replacement EPG metadata before publishing it after a background sync. The previous metadata remains available while preparation completes, but programme requests can still be temporarily unavailable while the programme database is being replaced.
+
+Affected player API requests return HTTP **503** with `Retry-After: 5`. Programme-data responses include **Programme data is temporarily unavailable. Retry later.** Direct catalogue requests can also receive **503** with the same retry hint when too many are already being processed.
+
+Wait at least five seconds before retrying or refreshing the player. The hint is a retry interval, not a guarantee that replacement will finish within five seconds. If failures persist after the server operation completes, review the [XC Server logs](console/logs.md) for programme database replacement or loading failures and include sanitized logs when requesting support.
+
 ## XC output is rebuilding or serves an older response
 
 XC Server now prepares and publishes complete response variants, then keeps the previous valid generation available while a replacement is built. A request can temporarily use direct database generation when its cached variant is unavailable or when the database is changing.

@@ -58,6 +58,7 @@ In **3.12.25 and later**, Other Sports listings provide the following text place
 | `{round}`, `{court}` | Supplied round and tennis court |
 | `{session}` | Racing session name |
 | `{segment}` | Fight segment; readable names such as `Main Card`, `Prelims`, or `Early Prelims` in 3.12.27+ |
+| `{matchups}` | Ordered fight-card or segment bouts, one matchup per line; empty when unavailable |
 | `{driver}`, `{carnumber}`, `{team}` | Driver name, car number, and racing team |
 | `{broadcast}` | Supplied broadcast information |
 | `{warnings}` | Supplied data-quality warnings |
@@ -86,6 +87,18 @@ NEXT EVENT: {sport} - {event}{if ({segment})endif}
 For example, this can produce `NEXT EVENT: MMA - UFC 334: Gane vs. Hokit (Prelims)`. The `{draw}` placeholder is empty when no draw is supplied or the listing is not tennis.
 
 Programme output follows the matched schedule. A supplied end time later than the start replaces the configured duration; the next event can still shorten the programme to avoid overlap. Without a usable supplied end time, the configured duration applies. Programme artwork uses the supplied portrait icon when portrait output is enabled and available, otherwise the supplied programme icon or event logo.
+
+### Fight-card descriptions
+
+In **3.12.36**, `{matchups}` supplies the available bouts for a fight card or its selected segment, in bout order, with one `Fighter vs Opponent` matchup per line. Missing data renders empty. Cancelled, withdrawn, stale, and incomplete bouts are excluded; updated bout records take precedence over older card details, including segment changes.
+
+`{summary}` for a full card or main-card segment includes available matchups after its summary or title. For **Prelims** and **Early Prelims**, it contains only that segment's matchups, or `Prelims matchups unavailable.` / `Early Prelims matchups unavailable.` when none are available.
+
+Use `{summary}` for the prepared description, or build your own with `{matchups}`. Avoid adding both unless you intend to repeat the matchup list. For example:
+
+```text
+{event}{if ({segment})endif}{if{newline}{matchups}endif}
+```
 
 ## Conditional output
 
@@ -125,6 +138,8 @@ In the AED Logo field for Sports EPGs, use these placeholders to select a suppli
 | `{sport}` | A sport-level logo |
 
 Use `{logo}` when you do not need to distinguish between team and matchup artwork.
+
+In **3.12.36**, team-based AED matchup artwork respects **Use American VS Logo (Home Team on Right)**. When enabled, it selects the American matchup graphic; otherwise it selects the standard VS graphic. If that selected graphic is unavailable, the channel's existing logo is used. Existing team-logo and custom presentation choices still apply.
 
 For bulk logo assignment, numbered placeholders expand sequentially:
 

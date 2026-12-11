@@ -2,6 +2,14 @@
 
 This summary groups the recent changes documented in the [build-by-build changelog](changelog.md). For an existing installation, start with [Update from 3.11.16](getting-started/update-from-3.11.16.md). Stable downloads are available from [iptvboss-release](https://github.com/walrusone/iptvboss-release/releases/latest).
 
+## New in 3.12.36
+
+- Configure [live fallback](features/aed-maintenance.md#match-live-channels-without-a-date-or-time) for sports channels that replace their date or time with a live label. Test the keyword and Event Duration before refreshing assigned channels.
+- Enable [Ranked Teams](features/custom-sports.md#sports-sort-order) to prioritize matchups involving a top-25 team while preserving favourite classification.
+- Include [fight-card and segment matchups](features/aed-reference.md#fight-card-descriptions) in AED descriptions with `{matchups}` or `{summary}`, and review the corrected [team-based matchup artwork](features/aed-reference.md#sports-logos).
+- Preview [SVG logos](layouts/layout-editor.md#svg-logo-previews) and export [M3U names containing line breaks](setup/output.md#m3u-names-and-line-breaks) as valid single-line metadata.
+- Understand [temporary XC Server programme or catalogue unavailability](server/troubleshooting.md#temporary-programme-or-catalogue-unavailability) during database replacement or heavy catalogue activity.
+
 ## New in 3.12.30
 
 - Review [AED name priority and no-event recovery](features/aed-maintenance.md#name-priority-and-no-event-results): unmatched preferred names allow the alternate name to be tried, and incorrect stored no-event results are re-evaluated. Closing an unchanged, saved AED no longer queues a duplicate refresh.

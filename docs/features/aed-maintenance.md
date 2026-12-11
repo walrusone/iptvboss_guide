@@ -31,6 +31,22 @@ Normal refresh also re-evaluates stored hard **No Event** results. Incorrect rej
 
 After saving an AED, selecting **OK** with no further form changes closes the editor without saving or queuing the same refresh again.
 
+### Match live channels without a date or time
+
+In **3.12.36 and later**, a League Based AED can use live fallback when the provider replaces a scheduled date or time with a live label.
+
+1. Edit the AED and select the relevant leagues.
+2. Under **Matching Rules**, enable **Enable live fallback**. It defaults off.
+3. Set **Live keyword regex** to match the provider's live label. The default `^Live\b` matches `Live` at the start of the lookup name, case-insensitively, followed by a word boundary.
+4. Keep the **Date Regex**, **Time Regex**, and corresponding formats configured for scheduled names. Fallback requires at least one configured date/time regex to capture nothing from the same lookup name that matches the live keyword.
+5. Set **Event Duration** to the intended live matching period, test representative names, then save and refresh the assigned channels.
+
+For example, `Live | Arsenal vs Chelsea` can activate fallback when a configured time regex captures nothing. With a two-hour Event Duration, only matching events with scheduled starts between two hours ago and now are eligible, subject to the AED's existing output limits. This uses scheduled start time and configured duration, not confirmation from a live score or the stream itself.
+
+The default keyword does not activate fallback for names starting with `Next` or `End`. Blank date/time regex fields alone do not trigger it, and invalid regex or captured dates/times that cannot be parsed do not activate it. If all configured date/time captures are present and valid, normal timestamp matching applies. Regex Based AEDs do not use this fallback.
+
+The tester reports **Live fallback active — scheduled start:** for a match or **Live fallback active — no matching game in progress.** for a miss. Check the scheduled start and any output-window notice, then inspect the generated guide after refreshing.
+
 ### Test Other Sports matching
 
 For [Other Sports AEDs](aed.md#other-sports-aeds), test both a full event name and a participant-only channel name. A participant-only name must identify the player or driver unambiguously in the relevant listings. Include a deliberately incorrect name to check that it does not match.

@@ -2,6 +2,25 @@
 
 For a task-oriented overview of recent changes, see [Release Highlights](release-highlights.md).
 
+## 📢 IPTVBoss 3.12.36
+
+### 🏟️ AED matching and sports output
+
+- **New:** Optional [live fallback](features/aed-maintenance.md#match-live-channels-without-a-date-or-time) lets League Based AEDs match channels whose live keyword is present but a configured date/time regex captures nothing. It defaults off; the default keyword regex is `^Live\b`. Eligible events must have started within the configured **Event Duration**, and normal matching and output limits still apply.
+- **New:** [Ranked Teams](features/custom-sports.md#sports-sort-order) can prioritize Custom Sports channels when either team has a supplied rank from 1 to 25. The bucket defaults off, and favourites retain their favourite buckets.
+- **New:** `{matchups}` provides ordered fight-card or segment matchups. Card and main-card summaries include available matchups; prelim and early-prelim summaries show their own bouts or a matchups-unavailable message. Cancelled, withdrawn, stale, and incomplete bouts are excluded. See [Fight-card descriptions](features/aed-reference.md#fight-card-descriptions).
+- **Fix:** Team-based AED matchup artwork respects **Use American VS Logo (Home Team on Right)**, falling back to the channel logo when the selected graphic is unavailable. See [Sports logos](features/aed-reference.md#sports-logos).
+
+### 🖼️ Image previews and playlist output
+
+- **New:** SVG images can display in desktop [logo previews](layouts/layout-editor.md#svg-logo-previews). Exported logo URLs remain unchanged; player support still determines whether SVG artwork displays there.
+- **Fix:** M3U output replaces line breaks in channel names and series episode titles with spaces, keeping playlist metadata on one line without changing saved names or EPG descriptions. See [M3U names and line breaks](setup/output.md#m3u-names-and-line-breaks).
+
+### ☁️ XC Server programme loading
+
+- **Improvement:** XC Server prepares replacement EPG metadata before publishing it after a background sync, keeping the previous metadata available during preparation.
+- **Improvement:** Programme database replacement and concurrent direct catalogue requests are coordinated to reduce contention. Requests affected by programme-data unavailability or catalogue capacity limits return HTTP **503** with a five-second retry hint. See [Temporary programme or catalogue unavailability](server/troubleshooting.md#temporary-programme-or-catalogue-unavailability).
+
 ## 📢 IPTVBoss 3.12.32
 
 ### 🏟️ AED matching and editing

@@ -62,12 +62,17 @@ The list in **Sports Settings** contains the buckets used to classify channels. 
 - **Fav Events**
 - **Fav Teams**
 - **Fav Away-Team**
+- **Ranked Teams**
 - **Events**
 - **Teams**
 - **Non-AED**
 - **No Event**
 
-Checked buckets move to the top in the order shown. Unchecked buckets remain at the bottom in their original channel order. Select a bucket and use **Move Up** or **Move Down** to change its position. Use **Reset Defaults** to restore the default order for the current sports sorting mode.
+Checked buckets move to the top in the order shown. Unchecked buckets remain at the bottom in their original channel order, except **Ranked Teams**, as described below. Select a bucket and use **Move Up** or **Move Down** to change its position. Use **Reset Defaults** to restore the default order for the current sports sorting mode.
+
+In **3.12.36**, **Ranked Teams** is available and defaults to unchecked. Enable it to collect otherwise ordinary **Teams** or **Events** channels when either participant has a supplied team rank from `1` to `25`. Favourite channels keep their favourite buckets. Move **Ranked Teams** to the desired position; within it, the existing **Sort by Time** and ended-event settings apply, or channels retain their original order when time sorting is off. It does not sort channels by rank number.
+
+When **Ranked Teams** is unchecked, those channels stay in **Teams** or **Events** instead of moving to the bottom as a separate bucket. Missing or out-of-range ranks do not qualify, and tennis seeds or other participant rankings are not team ranks.
 
 !!! note
     A bucket can be enabled or disabled independently of its position. If a channel seems to disappear, check whether its bucket is unchecked or whether **Remove Channels without Events** is enabled.
