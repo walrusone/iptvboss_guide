@@ -23,7 +23,9 @@ If numbered provider channels need fixture text for matching, see [TXT Fixture N
 
 The related **AED Bulk Updater** can apply a change to multiple existing AEDs. Import and export tools are available from the same Sources menu where supported by the account and release.
 
-![AED Editor showing event and output fields](../assets/images/sources/aed-editor.png)
+![NHL AED with Use sport event durations enabled under Event Duration](../assets/images/sources/aed-editor.png)
+
+To use [sport event durations](#sport-event-durations) for this AED, select **Use sport event durations** under **Event Duration** and save.
 
 The AED editor's timing controls include **Signing Off Length (hrs)** and **Cutoff Hour**. The cutoff hour is a 24-hour value from `0` through `23` and controls the overnight boundary used when signing-off output is written.
 
@@ -85,9 +87,59 @@ See [AED Troubleshooting](../troubleshooting/aed.md#aed-database-integrity-repai
 
 Use **AED Defaults** to set reusable timing values for new or inherited AED configurations. The defaults include event duration, the window for including ended events, signing-off length, and **Signing Off Overnight Cutoff Hour (0-23)**.
 
-![AED Defaults output timing](../assets/images/settings-aed-defaults.png)
+![AED Defaults with the Sport Event Durations button and the Use sport event durations checkbox under Output Timing](../assets/images/settings-aed-defaults.png)
 
 An individual AED or advanced dummy channel can override inherited values. Use the channel-level controls when one event feed needs different signing-off behavior from the general defaults. Keep the cutoff between `0` and `23`; the default installation value is `4`.
+
+### Sport event durations
+
+In **3.12.37 and later**, a single AED can allow 6 hours for a full MMA card and 2 hours 30 minutes for a soccer match. **Use sport event durations** is off by default. You can enable it and use the built-in estimates without editing any durations.
+
+1. Open **AED Defaults**. Under **Output Timing**, select **Use sport event durations** for new AEDs. For existing AEDs, enable it in the [AED editor](#open-the-aed-editor) or use [Bulk Update AEDs](aed-maintenance.md#aed-bulk-updater).
+2. Select **Sport Event Durations** to review the shared settings. Each sport shows its current duration. **Use AED duration** means each AED supplies its own **Event Duration**.
+3. To change a sport, select its row and type **Hours** and **Minutes**. Use **Tab** to move between fields and **Enter** or **Set Duration** to apply. You can also use the arrows. Enter a total of 1 minute to 24 hours, with minutes from 0 to 59.
+4. Add any exceptions below, then select **OK** in both dialogs to save. [Test and refresh](aed-maintenance.md#test-and-refresh-an-aed) the affected channels.
+
+![Sport Event Durations with Cricket selected, current durations, and buttons to add league and event-type overrides](../assets/images/settings-sport-event-durations.png)
+
+| Sport | Built-in duration |
+| --- | --- |
+| Soccer | 2 h 30 min |
+| Basketball, baseball, hockey, tennis | 3 h |
+| American football | 4 h |
+| MMA and boxing (full cards) | 6 h |
+| Other sports | Use AED duration |
+
+#### Add a league or event-type override
+
+Only the rules you add appear beneath each sport. Each **Add** button is available when there are at least two supported choices of that kind and at least one is still unused.
+
+- **For a league**, select the sport and choose **Add League Override**. Search for a league in that sport, select it, type the duration, and choose **Add**.
+- **For an event type**, select the sport or a league row you added, then choose **Add Event-Type Override**. Select the type, enter the duration, and choose **Add**. Pressing **Enter** in a duration field also adds the rule.
+
+Available types depend on the sport and league. They include fight cards, individual bouts, main cards, prelims, early prelims, race weekends, race sessions and driver cameras. IPTVBoss uses the event details supplied by the schedule. A word such as “Prelims” in the channel name alone cannot trigger a rule.
+
+To edit a rule, select its row and use **Set Duration**. **Remove Override** deletes the selected rule. Removing a league also deletes its event-type rules. **Restore Default** resets the selected sport's duration and keeps its exceptions. **Restore All Defaults** clears all custom durations and exceptions.
+
+#### Which duration applies?
+
+A supplied end time later than the start takes priority, even for events longer than 24 hours. Otherwise, IPTVBoss uses the first matching rule in this order.
+
+1. Event type for the league
+2. Event type for the sport
+3. League duration
+4. Sport duration, including the built-in estimate
+5. The AED's **Event Duration**
+
+Within a league or sport, a specific segment or race session takes priority over its general type. Individual bouts and fight segments skip the league and sport full-card estimates. Without a supplied end time or matching event-type rule, they use **Event Duration**.
+
+For example, set UFC to 6 hours and MMA prelims to 2 hours. UFC prelims get 2 hours. Add a 90-minute **Prelims** rule under UFC and only UFC prelims change to 90 minutes.
+
+For **ESPN+**, IPTVBoss uses the broadcast start and any valid broadcast end time. When an estimate is needed, it uses the mapped league or sport and any known event type from the linked listing. If no rule or sport estimate applies, it uses **Event Duration**.
+
+The preview and XML guide both shorten a programme if the next event on that channel starts sooner. For example, a soccer match starting at 18:00 with the built-in estimate would end at 20:30. If the next event starts at 20:00, the guide ends the match at 20:00.
+
+AED exports preserve each AED's checkbox. Include the defaults when transferring custom sport durations and league or event-type overrides to another installation. Older AED files without the checkbox import with it off.
 
 ## Reference and maintenance
 

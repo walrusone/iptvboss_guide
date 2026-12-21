@@ -2,6 +2,14 @@
 
 This summary groups the recent changes documented in the [build-by-build changelog](changelog.md). For an existing installation, start with [Update from 3.11.16](getting-started/update-from-3.11.16.md). Stable downloads are available from [iptvboss-release](https://github.com/walrusone/iptvboss-release/releases/latest).
 
+## New in 3.12.37
+
+- Set [sport event durations](features/aed.md#sport-event-durations) for feeds that carry several sports. Enable the option on the AED, then [add exceptions](features/aed.md#add-a-league-or-event-type-override) for leagues or event types such as UFC prelims. ESPN+ broadcasts can use the same rules when mapped.
+- Check [dated sports matches](features/aed-reference.md#match-a-dated-sports-channel) in the tester if a channel used to show games from the wrong day. Review the source timezone and match window before refreshing.
+- Find outdated guide assignments with [Missing EPG](setup/channel-mapping.md#review-missing-mappings). If a built-in guide fails to refresh, [check the sync log](setup/epg-sources.md#troubleshoot-a-built-in-epg-sync) before remapping.
+- [Renew Dropbox access](settings/cloud-providers.md#reauthorize-dropbox) and check which links need replacing after an account switch. For license errors, follow the [Pro verification steps](settings/pro.md#troubleshoot-license-verification).
+- Review [XC account expiry](layouts/users.md#xc-account-expiry) for layouts that combine dated subscriptions with custom sources or other credentials of unknown expiry.
+
 ## New in 3.12.36
 
 - Configure [live fallback](features/aed-maintenance.md#match-live-channels-without-a-date-or-time) for sports channels that replace their date or time with a live label. Test the keyword and Event Duration before refreshing assigned channels.

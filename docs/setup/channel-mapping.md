@@ -53,8 +53,9 @@ Use the channel’s country, network, and service name to distinguish similarly 
 
 1. Return to the channel list in **Layout Editor**.
 2. Enable **Missing EPG** beside the **CHANNELS** heading to show live channels without a usable EPG mapping.
-3. Repeat the search with a shorter or alternate channel name. Enable **Missing Logo** when you also need to review channels without a source logo; when both filters are enabled, either condition can match.
-4. Leave the channel unmapped when no reliable match exists.
+3. If a previously mapped channel appears, [sync its EPG source](epg-sources.md#synchronize-the-epg-source) and check whether the saved ID still exists. The [Missing EPG filter](../layouts/layout-editor.md#filter-channels-by-missing-epg-or-logo) can flag stale assignments even when the logo remains.
+4. Repeat the search with a shorter or alternate channel name. Enable **Missing Logo** when you also need to review channels without a source logo; when both filters are enabled, either condition can match.
+5. Leave the channel unmapped when no reliable match exists.
 
 !!! warning
     An incorrect EPG match is worse than a missing match because it displays unrelated programme information.

@@ -58,6 +58,12 @@ Choose the provider you intend to use. You do not need to complete both workflow
 
     The authorization is for the Dropbox account that will own the published files. Do not paste a Dropbox access token into the App Key or App Secret fields.
 
+    ### Reauthorize Dropbox
+
+    In **3.12.37 and later**, repeat **Authorize** if Dropbox access expires or is revoked. Cancelling or failing to exchange the code leaves the previous connection settings in place. A revoked connection still needs a successful authorization.
+
+    IPTVBoss keeps generated links when it can verify that you renewed access to the same Dropbox account. If you switch accounts or IPTVBoss cannot verify the previous account, it clears saved generated links, even when the email addresses match. Publish again, then check [Output Links](../setup/output-links.md) and update any players using old links.
+
 === "Google Drive"
 
     ### Create the Google Cloud project and API access

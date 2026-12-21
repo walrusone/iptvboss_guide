@@ -86,7 +86,7 @@ NEXT EVENT: {sport} - {event}{if ({segment})endif}
 
 For example, this can produce `NEXT EVENT: MMA - UFC 334: Gane vs. Hokit (Prelims)`. The `{draw}` placeholder is empty when no draw is supplied or the listing is not tennis.
 
-Programme output follows the matched schedule. A supplied end time later than the start replaces the configured duration; the next event can still shorten the programme to avoid overlap. Without a usable supplied end time, the configured duration applies. Programme artwork uses the supplied portrait icon when portrait output is enabled and available, otherwise the supplied programme icon or event logo.
+Programme output follows the matched schedule. A supplied end time later than the start replaces the configured duration; the next event can still shorten the programme to avoid overlap. Without a usable supplied end time, enabled [sport event durations](aed.md#which-duration-applies) can provide a league or event-type estimate. Individual bouts and segments fall back to **Event Duration** unless a matching event-type rule applies. Programme artwork uses the supplied portrait icon when portrait output is enabled and available, otherwise the supplied programme icon or event logo.
 
 ### Fight-card descriptions
 
@@ -264,3 +264,12 @@ Date and time settings tell the AED how to interpret values captured from a prov
 For example, a channel containing `03 Aug 06:40 PM` could use a date format such as `d MMM` and a time format such as `h:mm a`. A provider using a 24-hour value such as `18:40` needs a matching 24-hour time format. The format must match the provider text exactly; changing the format without changing the source pattern can prevent the event from matching.
 
 Use the AED tester with samples from different days, times, and naming variations. Check the source timezone as well as the output timezone when an event appears at the wrong time.
+
+### Match a dated sports channel
+
+In **3.12.37 and later**, when a League Based AED successfully reads a date from a channel name, the tester and refresh use the same limits on scheduled start times.
+
+- **Date and time** — The start must fall within **Event Match Window (+/- mins)**, including both endpoints. For a 23:45 start and a 30-minute window, a fixture at 00:15 the next day qualifies.
+- **Date with a missing or unreadable time** — The start must fall on that calendar day in **Timezone of Source**. Changing **Output Timezone** only changes how the time appears.
+
+If no fixture qualifies, the dated channel cannot fall back to the team's upcoming schedule. For example, a channel dated March 8 cannot pick up a December game simply because the team names match. If the date itself cannot be read, check **Date Regex** and **Date Format** in the [AED tester](aed-maintenance.md#test-and-refresh-an-aed) before relying on the date limit.

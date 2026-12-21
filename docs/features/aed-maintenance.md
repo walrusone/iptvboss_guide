@@ -31,6 +31,8 @@ Normal refresh also re-evaluates stored hard **No Event** results. Incorrect rej
 
 After saving an AED, selecting **OK** with no further form changes closes the editor without saving or queuing the same refresh again.
 
+For names that include a date, check [how the AED limits matches to scheduled events](aed-reference.md#match-a-dated-sports-channel) before changing the live fallback settings.
+
 ### Match live channels without a date or time
 
 In **3.12.36 and later**, a League Based AED can use live fallback when the provider replaces a scheduled date or time with a live label.
@@ -39,9 +41,9 @@ In **3.12.36 and later**, a League Based AED can use live fallback when the prov
 2. Under **Matching Rules**, enable **Enable live fallback**. It defaults off.
 3. Set **Live keyword regex** to match the provider's live label. The default `^Live\b` matches `Live` at the start of the lookup name, case-insensitively, followed by a word boundary.
 4. Keep the **Date Regex**, **Time Regex**, and corresponding formats configured for scheduled names. Fallback requires at least one configured date/time regex to capture nothing from the same lookup name that matches the live keyword.
-5. Set **Event Duration** to the intended live matching period, test representative names, then save and refresh the assigned channels.
+5. Set **Event Duration** or enable [sport event durations](aed.md#sport-event-durations). Test representative names, then save and refresh the assigned channels.
 
-For example, `Live | Arsenal vs Chelsea` can activate fallback when a configured time regex captures nothing. With a two-hour Event Duration, only matching events with scheduled starts between two hours ago and now are eligible, subject to the AED's existing output limits. This uses scheduled start time and configured duration, not confirmation from a live score or the stream itself.
+For example, `Live | Arsenal vs Chelsea` can activate fallback when a configured time regex captures nothing. With a fixed two-hour **Event Duration**, a game that started at 18:00 qualifies through 20:00. With sport durations enabled, the same game qualifies through 20:30 if it uses the built-in soccer estimate. A supplied end time takes precedence when this option is enabled. IPTVBoss checks the schedule and output limits without checking the score or stream.
 
 The default keyword does not activate fallback for names starting with `Next` or `End`. Blank date/time regex fields alone do not trigger it, and invalid regex or captured dates/times that cannot be parsed do not activate it. If all configured date/time captures are present and valid, normal timestamp matching applies. Regex Based AEDs do not use this fallback.
 
@@ -81,7 +83,7 @@ After saving, refresh the assigned channels and check both the programme preview
 
 The tester can show a matching event even when it is outside the AED's configured output inclusion window. **Matched — outside output inclusion window.** means the lookup matched, but that event does not currently qualify for output. The tester uses current form values, including unsaved matching edits; a successful tester match alone does not mean the event will be exported.
 
-Review the event time and the AED's keep-period settings, then refresh and inspect the generated guide. Do not widen the output window solely to remove the notice unless those additional events should actually appear.
+Review the event time and the AED's keep-period settings. With [sport event durations](aed.md#sport-event-durations) enabled, count the time to keep ended events from the supplied or estimated end of each event. Refresh and inspect the generated guide. Do not widen the output window solely to remove the notice unless those additional events should actually appear.
 
 ### Refresh AED results
 

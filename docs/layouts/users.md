@@ -56,11 +56,11 @@ The button shows **Refreshing…** while requests run in the background. The Man
 
 ## XC account expiry
 
-The expiry shown in desktop XC login details and returned to XC players is calculated for the selected layout. IPTVBoss considers enabled credentials used by enabled channels the user can access in that layout's enabled live, VOD, and series groups, including linked groups. Credentials for unrelated sources are excluded.
+The expiry shown in desktop XC login details and returned to XC players is calculated for the selected layout. IPTVBoss considers the user's enabled credentials for sources with enabled channels in the layout's enabled live, VOD, and series groups, including linked groups. Credentials for unrelated sources are excluded.
 
-When every relevant credential has a known expiry date, the account expiry is the **latest** of those dates. For example, if two providers in the layout expire on September 20 and October 10, the XC account reports October 10. Each provider still has its own expiry; this does not extend access to the earlier-expiring provider.
+In **3.12.37 and later**, IPTVBoss reports the **latest known expiry** unless a relevant credential has lifetime access. For example, if two providers expire on September 20 and October 10 and a custom source has an unknown expiry, the XC account reports October 10. Each provider still has its own expiry; this does not extend access to the earlier-expiring provider.
 
-If any relevant credential has an unknown or unlimited expiry, or no credentials qualify, desktop login details show **No account expiry** and the XC API returns a null expiry. This describes the account metadata; it does not guarantee that an individual provider login is valid.
+If a relevant credential has lifetime access or there are no known dates, desktop login details show **No account expiry** and the XC API returns a null expiry. This describes the account metadata; it does not guarantee that an individual provider login is valid.
 
 ## XC passwords and activity
 

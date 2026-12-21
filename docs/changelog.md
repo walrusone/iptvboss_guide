@@ -2,6 +2,27 @@
 
 For a task-oriented overview of recent changes, see [Release Highlights](release-highlights.md).
 
+## 📢 IPTVBoss 3.12.37
+
+### 🏟️ AED sports timing and matching
+
+- **New:** [Sport Event Durations](features/aed.md#sport-event-durations) uses supplied end times first, then shared sport estimates with optional [league and event-type overrides](features/aed.md#add-a-league-or-event-type-override). Enable it for individual AEDs, in AED Defaults, or through Bulk Update AEDs. It defaults off.
+- **Improvement:** Type hours and minutes directly or use the arrows. Only added rules appear under a sport. Override buttons are enabled when multiple choices are supported and an unused choice remains.
+- **Improvement:** [ESPN+ broadcasts](features/aed.md#which-duration-applies) use the mapped league or sport and linked event type when available. A valid broadcast end time takes priority.
+- **Improvement:** [Live fallback](features/aed-maintenance.md#match-live-channels-without-a-date-or-time), output windows, preview, and XML output use the selected timing rules. Individual bouts and segments skip full-card estimates.
+- **Fix:** [Dated sports channels](features/aed-reference.md#match-a-dated-sports-channel) stay within the configured match window or the source calendar day when the time is missing or unreadable. A failed dated lookup no longer pulls in unrelated upcoming games for the same team.
+
+### ☁️ Pro access, Dropbox, and built-in EPG sources
+
+- **Improvement:** [Pro activation](settings/pro.md#troubleshoot-license-verification) can be cancelled during verification. Separate messages identify rejected credentials, network problems, and service failures.
+- **Fix:** [Dropbox reauthorization](settings/cloud-providers.md#reauthorize-dropbox) preserves generated links for a verified renewal of the same account and clears them when the account changes or the previous identity cannot be confirmed.
+- **Fix:** [Built-in EPG synchronization](setup/epg-sources.md#troubleshoot-a-built-in-epg-sync) can reuse the last valid source catalogue. A missing catalogue entry reports a failed sync and preserves the previous successful sync time.
+
+### 📺 Layout Editor and XC Server
+
+- **Fix:** [Missing EPG](layouts/layout-editor.md#filter-channels-by-missing-epg-or-logo) now finds stale guide IDs and missing sources even when highlighting is disabled or a channel retains its logo.
+- **Fix:** An unknown provider expiry no longer hides the latest known [XC account expiry](layouts/users.md#xc-account-expiry). An enabled lifetime credential for the layout still takes precedence.
+
 ## 📢 IPTVBoss 3.12.36
 
 ### 🏟️ AED matching and sports output

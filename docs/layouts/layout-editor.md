@@ -191,6 +191,10 @@ The buttons above the **Groups** and **Channels** lists apply to the selected ro
 
 Use the **Missing EPG** and **Missing Logo** checkboxes beside the **CHANNELS** heading to narrow the channel list. **Missing EPG** shows live channels without a usable EPG mapping. **Missing Logo** shows channels whose source channel has no logo. If both are selected, a channel is shown when it matches either condition. These filters can be combined with the channel search field.
 
+In **3.12.37 and later**, **Missing EPG** finds live channels with no EPG assigned, a blank guide ID, a missing source, or an ID that no longer appears in the loaded guide data. A channel-name dummy with a nonblank ID counts as mapped. The filter works even if the channel still has a logo or you turned off missing-EPG highlighting.
+
+A valid mapping can still have gaps in programme coverage. If a mapped channel has an empty schedule, check the source's [last sync](../setup/epg-sources.md#synchronize-the-epg-source) and programme dates.
+
 While a missing-content filter or a health-focused view is active, channel reordering and drag-and-drop importing are disabled. Clear the filters before changing channel order or importing onto the channel list.
 
 ## Group health check options

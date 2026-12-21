@@ -39,6 +39,12 @@ The built-in source is then available for synchronization and channel mapping li
 4. Wait for the import to finish.
 5. Confirm that the source contains channels before attempting channel mapping.
 
+### Troubleshoot a built-in EPG sync
+
+In **3.12.37 and later**, IPTVBoss keeps the last valid catalogue of built-in sources if a refresh fails or returns incomplete data. This catalogue lists where to download guides. Using a cached catalogue does not mean the programmes have been refreshed.
+
+If **Sync** reports a failure, check the log for **catalog unavailable** or **source missing from catalog**. Without a catalogue entry, IPTVBoss cannot resolve the download URL and keeps the previous successful sync time. Check [Pro access](../settings/pro.md#troubleshoot-license-verification) and network connectivity, then retry once the source is available. Confirm that the sync time advances before remapping channels.
+
 ## Control external programme preview loading
 
 For an external **Custom** EPG source, **Automatically load programs** controls whether viewing a channel loads that source's programme data for preview. It is enabled by default. Edit the EPG source, change the checkbox, and save.
