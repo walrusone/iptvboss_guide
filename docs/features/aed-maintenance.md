@@ -7,7 +7,7 @@ Use [Dummy Guide Inventory](../setup/dummy-guides.md) to find definitions and ch
 ## Test and refresh an AED
 
 1. Open the AED tester from the AED workflow.
-2. Paste representative provider channel names, including a channel with no active event.
+2. Select a channel and check the name shown in the tester. Include a channel with no active event in your tests.
 3. Confirm the regex captures map to the intended placeholders.
 4. Check the generated name, description, and logo URL.
 5. Save the AED only after the results are correct.
@@ -20,6 +20,16 @@ After a successful playlist source sync, eligible sports channels that previousl
 Eligible channels using a fallback AED are also checked for a match in earlier sports definitions in their fallback chain. This can replace the fallback with a matching earlier definition without requiring new sports data. If no earlier definition matches, the existing fallback is preserved. A match to an intermediate definition can still be promoted to the primary definition on a later refresh.
 
 Saving an AED can retry eligible unmatched channels or check eligible fallback assignments even when matching settings are unchanged. If a channel still has no event, confirm that the sports data is available, the AED is assigned, and the provider name or custom lookup name matches the AED rules before using **Refresh AEDs** manually.
+
+### Test a sample channel name
+
+In **3.12.39 and later**, you can test a fixture before the provider updates its playlist.
+
+1. Enter a sample in **Test Channel Name**, such as `Finland vs Sweden`. Include the date, time, and separators your AED expects. You can leave the channel selector empty.
+2. Press **Enter** or select **Refresh**. While **Simulation active** appears, the tester uses the sample as both the original and current channel name.
+3. Check the match and generated output. Select **Clear** to refresh the preview with the selected channel, or select a channel if you started without one.
+
+The simulation leaves the source unchanged and ignores the selected channel’s TXT lookup, saved assignment, and previous event status. A successful sample match does not override a provider’s **NO EVENT** marker on the real channel.
 
 ### Name priority and no-event results
 
@@ -84,6 +94,18 @@ After saving, refresh the assigned channels and check both the programme preview
 The tester can show a matching event even when it is outside the AED's configured output inclusion window. **Matched — outside output inclusion window.** means the lookup matched, but that event does not currently qualify for output. The tester uses current form values, including unsaved matching edits; a successful tester match alone does not mean the event will be exported.
 
 Review the event time and the AED's keep-period settings. With [sport event durations](aed.md#sport-event-durations) enabled, count the time to keep ended events from the supplied or estimated end of each event. Refresh and inspect the generated guide. Do not widen the output window solely to remove the notice unless those additional events should actually appear.
+
+### Read sports output diagnostics
+
+In **3.12.39 and later**, if a sports channel produces no programme, check the verbose `AdvEPGDummy` log for the time of the XML export. Find the channel’s `Programme results for` entry and read `noEventReason`.
+
+| Log detail | What to check |
+| --- | --- |
+| `provider explicit NO EVENT marker` | Check the original provider name before changing the matching rules. |
+| `no AED assignment` | Check the channel’s AED assignment and refresh it. |
+| `configured leagues absent from AED snapshot` | The data used for this export only includes leagues referenced by events or team assignments. Check the league’s events and team assignments before changing its ID. |
+| `resolved leagues do not match selected sports` | Compare the listed league IDs with the sports selected in the AED. |
+| `no programme events` | Check that the sports data contains the fixture and test the channel name against it. |
 
 ### Refresh AED results
 

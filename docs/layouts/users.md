@@ -62,6 +62,8 @@ In **3.12.37 and later**, IPTVBoss reports the **latest known expiry** unless a 
 
 If a relevant credential has lifetime access or there are no known dates, desktop login details show **No account expiry** and the XC API returns a null expiry. This describes the account metadata; it does not guarantee that an individual provider login is valid.
 
+In **3.12.38 and later**, the XC API reports **Expired** when the layout’s calculated expiry is in the past. It reports **Active** when the expiry is still ahead or the API returns a null expiry.
+
 ## XC passwords and activity
 
 Each assigned XC-enabled layout has its own XC login password for this user. Select the layout in **Layout Preview**, then choose **XC Password** to edit the saved password or generate a new one. Passwords are case-sensitive; manual values may contain 6–64 letters, digits, or `- . _ ~`, while **Generate** creates a new 12-character lowercase value. The action is available only for an XC-enabled layout.

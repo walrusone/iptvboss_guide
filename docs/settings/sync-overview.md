@@ -8,6 +8,8 @@ First confirm that your sources synchronize and your layout generates output man
 | Desktop using an operating-system task | Run noGUI synchronization with Windows Task Scheduler or cron | [External noGUI Scheduling](automation.md) |
 | Continuously running XC Server | Configure the server's own schedules | [Server Console: Current Schedules](../server/console/settings.md#current-schedules) |
 
+If the desktop uses **XC Server** for database sync, [let the server run the schedules](scheduling.md#scheduling-with-xc-database-sync).
+
 Use one scheduler for a given job and database. Review existing operating-system tasks before applying a new schedule to avoid duplicate runs. The desktop application must be closed before a standalone noGUI run uses its database.
 
 ## Related tasks

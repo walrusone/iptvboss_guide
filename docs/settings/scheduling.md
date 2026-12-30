@@ -30,6 +30,16 @@ On supported desktop installations, enable **Enable System Scheduler** and selec
 
 Use **Run Selected** to test one schedule immediately. Use **Refresh** to reload the schedule table and recent run history.
 
+## Scheduling with XC database sync
+
+In **3.12.39 and later**, when **XC Server** is your database sync provider, the server runs scheduled syncs. The desktop skips scheduled launches to prevent both installations from writing to the same database.
+
+1. If **System Scheduler Enabled** appears at startup, choose **Disable System Scheduler**. This removes the local IPTVBoss task and keeps your saved schedules available on XC Server.
+2. Check the enabled schedules and trigger times in [Server Console](../server/console/settings.md#current-schedules).
+3. If IPTVBoss cannot verify removal, check operating-system scheduler permissions and try again in **Sync Schedules**.
+
+**Keep Enabled** leaves the local task installed. Scheduled desktop runs still skip while XC database sync is enabled. If you maintain your own scripts, see [scheduled and manual NoGUI runs](automation.md#scheduled-and-manual-nogui-runs).
+
 ## Review schedule history
 
 The schedule table shows status and recent start/completion information. Select a schedule to filter its recent run history.

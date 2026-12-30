@@ -2,6 +2,25 @@
 
 For a task-oriented overview of recent changes, see [Release Highlights](release-highlights.md).
 
+## 📢 IPTVBoss 3.12.39
+
+### 🏟️ AED testing and sports matching
+
+- **New:** Preview a [Test Channel Name](features/aed-maintenance.md#test-a-sample-channel-name) without selecting or renaming a provider channel. Clear the sample to test the real channel again.
+- **Fix:** Team matching looks up opponents in the event’s league and the current database. This helps resolve World Juniors hockey teams with or without aliases.
+- **Fix:** [Channel Name Regex](features/aed-reference.md#channel-name-regex) keeps the display name when all requested title or team fields are empty, even if a prefix or separator remains.
+- **Improvement:** [Sports output diagnostics](features/aed-maintenance.md#read-sports-output-diagnostics) distinguish provider markers, missing league data, sport mismatches, and missing events.
+
+### ☁️ XC database sync
+
+- **Improvement:** [Scheduled desktop runs](settings/scheduling.md#scheduling-with-xc-database-sync) are skipped while XC Server manages database sync. Startup offers to disable the local system scheduler without deleting saved schedules.
+- **New:** [Use Server Copy](server/troubleshooting.md#restore-the-server-copy) lets you review revisions and replace the local database while keeping the computer paired. IPTVBoss saves a safety backup first.
+
+## 📢 IPTVBoss 3.12.38
+
+- **Fix:** XC players receive **Expired** when the calculated [layout account expiry](layouts/users.md#xc-account-expiry) has passed.
+- **Improvement:** IPTVBoss reuses [sport event duration](features/aed.md#sport-event-durations) rules across lookups and reloads them when the settings or sports catalogue change.
+
 ## 📢 IPTVBoss 3.12.37
 
 ### 🏟️ AED sports timing and matching

@@ -172,6 +172,8 @@ Channel Name Regex controls which provider channels match the AED and can also c
 
 Custom Sports TXT names are lookup inputs and do not replace the universal channel name by themselves. When a configured Channel Name Regex is blank, invalid, or renders no value, the channel's own name is retained.
 
+In **3.12.39 and later**, a regex-based AED keeps the channel’s display name if every title or team field in the selected template branch is empty. For example, if `{prefix} - {title}` has no title, the viewer sees the display name instead of a prefix followed by a dash. The original provider name and TXT lookup remain available for matching.
+
 For regex fallback AEDs, saved matching inputs and captured titles keep the configured output name available after temporary TXT lookup data is cleared. This does not extend the event's output window or make the TXT name a universal channel rename. See [TXT fallback output names](../setup/custom-sports-channel-names.md#regex-fallback-output-names).
 
 Examples:

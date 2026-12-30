@@ -5,6 +5,14 @@
 !!! warning
     IPTVBoss must be closed before a noGUI run starts. Do not run the desktop application and noGUI synchronization against the same database at the same time.
 
+## Scheduled and manual NoGUI runs
+
+In **3.12.39 and later**, IPTVBoss adds `-scheduledSync` to system tasks it creates. For your own scheduled tasks, add it after `-nogui` in the examples below.
+
+When the desktop uses **XC Server** for database sync, it skips launches marked `-scheduledSync`. Older commands using only `-nogui` also skip if IPTVBoss detects an installed system schedule or a saved schedule is due. [Check the server schedule](scheduling.md#scheduling-with-xc-database-sync) before troubleshooting a skipped run.
+
+For a one-time manual run, close the desktop application and use `iptvboss -nogui -manualSync` (on macOS, use the executable path below). This bypasses schedule detection. Keep `-manualSync` out of recurring tasks.
+
 ## Windows Task Scheduler
 
 1. Close IPTVBoss.

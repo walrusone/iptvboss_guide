@@ -2,6 +2,16 @@
 
 This summary groups the recent changes documented in the [build-by-build changelog](changelog.md). For an existing installation, start with [Update from 3.11.16](getting-started/update-from-3.11.16.md). Stable downloads are available from [iptvboss-release](https://github.com/walrusone/iptvboss-release/releases/latest).
 
+## New in 3.12.39
+
+- [Test a sample channel name](features/aed-maintenance.md#test-a-sample-channel-name) while waiting for a provider to list a fixture. Clear the sample to compare the preview with the actual channel.
+- If you sync your database through XC Server, [disable the desktop scheduler](settings/scheduling.md#scheduling-with-xc-database-sync) and check the server’s schedule times.
+- If startup reports an older local revision, [review both copies](server/troubleshooting.md#restore-the-server-copy) before replacing the local database. Unpublished edits remain in local backups only.
+
+## New in 3.12.38
+
+- If a player reports **Expired**, [check the expiry for that layout](layouts/users.md#xc-account-expiry). XC Server now reports the account status using the same date it sends to players.
+
 ## New in 3.12.37
 
 - Set [sport event durations](features/aed.md#sport-event-durations) for feeds that carry several sports. Enable the option on the AED, then [add exceptions](features/aed.md#add-a-league-or-event-type-override) for leagues or event types such as UFC prelims. ESPN+ broadcasts can use the same rules when mapped.

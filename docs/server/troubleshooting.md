@@ -37,11 +37,23 @@ See [Automatic server reloads from this client](gui-settings.md#automatic-server
 
 At the next startup, pending publication and restore work must be resolved before normal editing and automatic source sync resume. If **XC database reconciliation required** appears:
 
-- **Retry Connection** attempts to resolve the pending work and restore the server database. Use it after restoring connectivity or resolving the reported server issue.
+- **Retry Connection** attempts to resolve the pending work and restore the server database. Retry after restoring connectivity, waiting for a server sync to finish, or closing another active editor.
+- **Use Server Copy** lets you [review and restore the server database](#restore-the-server-copy) while staying paired.
 - **Exit** leaves the recovery unresolved for a later launch; follow any shutdown prompt that appears.
 - **Unlink Server** saves a local safety backup, disables synchronization, and allows editing the local copy. Confirm this only when you intend to abandon automatic reconciliation: the local copy may lack server-side changes. The server database is not modified. Unlinking cannot proceed if the safety backup fails.
 
 See [Shutdown publication and next startup](gui-settings.md#shutdown-publication-and-next-startup) for the normal workflow.
+
+### Restore the server copy
+
+In **3.12.39 and later**, if IPTVBoss says this computer is based on an older server backup, retrying cannot upload those changes. Use this option when you want to continue editing the latest server revision.
+
+!!! warning
+    Restoring replaces the local database. IPTVBoss saves a safety backup first. Any unpublished edits remain available only in local backups and are not merged into the server copy.
+
+1. Select **Use Server Copy** on the recovery screen.
+2. Compare the local shutdown backup or database modification date and its base revision with the XC Server backup date and revision. Cancel to leave the local database unchanged.
+3. Confirm **Use Server Copy** to restore the server database and keep this computer paired. If either copy changes during review, select **Use Server Copy** again and check the updated details.
 
 ## Server database is preserved at startup
 
